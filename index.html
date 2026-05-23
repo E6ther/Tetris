@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar -->
+    <div id="top-bar">
+      <div id="top-bar-left">
+        <span class="game-title">TETRIS</span>
+      </div>
+      <div id="top-bar-right">
+        <button id="restart-btn" title="重新开始">&#10227;</button>
+        <button id="pause-btn" title="暂停"><span class="pause-icon"></span></button>
+        <button id="settings-gear" title="设置">&#9881;</button>
+      </div>
+    </div>
+
+    <!-- Game main area (portrait & landscape: flexbox row + order) -->
+    <div id="game-area">
+      <div id="hold-container" class="panel">
+        <div class="panel-label">HOLD</div>
+        <canvas id="hold-canvas"></canvas>
+      </div>
+      <div id="board-container">
+        <canvas id="board-canvas"></canvas>
+      </div>
+      <div id="side-panel">
+        <div id="next-container" class="panel">
+          <div class="panel-label">NEXT</div>
+          <canvas id="next-canvas"></canvas>
+        </div>
+        <div id="info-container" class="panel">
+          <div id="score-display">
+            <span class="info-label">SCORE</span>
+            <span id="score-value">0</span>
+          </div>
+          <div id="level-display">
+            <span class="info-label">LEVEL</span>
+            <span id="level-value">1</span>
+          </div>
+          <div id="lines-display">
+            <span class="info-label">LINES</span>
+            <span id="lines-value">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom touch controls -->
+    <div id="controls-container">
+      <div id="touch-controls"></div>
+    </div>
+  </div>
+
+  <!-- Overlays -->
+  <div id="menu-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>选择控制方式</h2>
+      <div class="menu-buttons">
+        <button class="menu-btn" data-mode="arrows">
+          <span class="btn-icon">←↓→↑</span>
+          <span class="btn-text">方向键模式</span>
+          <span class="btn-desc">方向键移动<br>A/D旋转 · S Hold</span>
+        </button>
+        <button class="menu-btn" data-mode="wasd">
+          <span class="btn-icon">WASD</span>
+          <span class="btn-text">WASD 模式</span>
+          <span class="btn-desc">WASD移动<br>←→旋转 · ↓ Hold</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="overlay-content settings-content">
+      <h2>设置</h2>
+      <div class="setting-row">
+        <span class="setting-label">控制模式</span>
+        <div class="setting-options">
+          <button class="setting-btn" data-mode="arrows">方向键</button>
+          <button class="setting-btn" data-mode="wasd">WASD</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">T-Spin 学习</span>
+        <div class="setting-options">
+          <button class="setting-btn" id="tspin-toggle">关闭</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">虚拟按键</span>
+        <div class="setting-options">
+          <button class="setting-btn" id="virtual-btns-toggle">开启</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">失焦自动暂停</span>
+        <div class="setting-options">
+          <button class="setting-btn" id="auto-pause-toggle">开启</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">主题</span>
+        <div class="setting-options themes">
+          <button class="setting-btn theme-btn" data-theme="light">浅色</button>
+          <button class="setting-btn theme-btn" data-theme="dark">深色</button>
+          <button class="setting-btn theme-btn" data-theme="nord">北欧</button>
+          <button class="setting-btn theme-btn" data-theme="forest">森林</button>
+          <button class="setting-btn theme-btn" data-theme="sunset">日落</button>
+        </div>
+      </div>
+      <button id="settings-close" class="btn-close">关闭</button>
+    </div>
+  </div>
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="overlay-content gameover-content">
+      <h2>游戏结束</h2>
+      <div class="gameover-stats">
+        <div>得分: <span id="gameover-score">0</span></div>
+        <div>等级: <span id="gameover-level">1</span></div>
+        <div>消行: <span id="gameover-lines">0</span></div>
+      </div>
+      <button id="gameover-restart" class="btn-restart">重新开始</button>
+    </div>
+  </div>
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>暂停</h2>
+      <button id="pause-resume" class="btn-restart">继续游戏</button>
+    </div>
+  </div>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
