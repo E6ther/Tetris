@@ -23,6 +23,7 @@ export class Game {
   private isLocking: boolean = false;
   private listeners: Map<GameEvent, (() => void)[]> = new Map();
   private dirty: boolean = false;
+  private lastClearedLines: number = 0;
   private readonly SAVE_KEY = 'tetris_save';
 
   constructor() {
@@ -362,6 +363,7 @@ export class Game {
   private commitClear(): void {
     const cleared = this.board.clearLines();
     if (cleared > 0) {
+      this.lastClearedLines = cleared;
       const base = SCORE_TABLE[cleared] || 0;
       this.state.score += base * this.state.level;
       this.state.lines += cleared;
@@ -414,6 +416,10 @@ export class Game {
 
   getRecommendation(): Recommendation | null {
     return this.state.recommendation;
+  }
+
+  getLastClearedLines(): number {
+    return this.lastClearedLines;
   }
 
   saveToLocal(): void {

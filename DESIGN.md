@@ -18,6 +18,19 @@ tetris/
 ├── style.css               # 全局样式 + 响应式布局
 ├── tsconfig.json
 ├── DESIGN.md               # 本设计文档
+├── img/                    # 图标素材
+│   ├── 左箭头3.png
+│   ├── 右箭头3.png
+│   ├── 下箭头3.png
+│   ├── 硬降.png
+│   ├── H.png
+│   ├── 向左旋转.png
+│   ├── 向右旋转.png
+│   ├── 声音.png
+│   ├── 静音.png
+│   ├── 暂停.png
+│   ├── 设置.png
+│   └── 重做.png
 └── src/
     ├── main.ts             # 游戏初始化 + 主循环
     ├── core/
@@ -33,7 +46,9 @@ tetris/
     ├── input/
     │   ├── Keyboard.ts     # PC 键盘双模式映射 + 自实现 DAS/ARR
     │   ├── Touch.ts        # 移动端虚拟按键布局 + DAS/ARR
-    │   └── Controls.ts     # 控制模式/主题/虚拟按键/自动暂停 + localStorage 持久化
+    │   └── Controls.ts     # 控制模式/主题/虚拟按键/自动暂停/静音 + 持久化
+    ├── audio/
+    │   └── Sound.ts        # Web Audio API 音效合成
     ├── ai/
     │   ├── patterns.ts        # T-spin 地基掩码定义（TSS/TSD/TST）
     │   ├── PatternMatcher.ts  # 棋盘模式匹配器
@@ -276,8 +291,9 @@ Flexbox 行布局，`justify-content: center` 三列靠拢居中，`align-items:
 
 ### 顶栏
 
-- 左侧 "TETRIS" 标题，右侧 [↻重开] [⏸暂停] [⚙设置] 按钮
-- 暂停按钮图标使用 CSS border 绘制双竖线，避免移动端渲染为 emoji
+- 左侧 "TETRIS" 标题，右侧 [♪静音] [↻重开] [⏸暂停] [⚙设置] 按钮
+- 按钮使用 `img/` 目录下的 PNG 图标
+- 按钮背景固定浅灰色 `#e2e8f0`，不受主题影响
 
 ---
 
@@ -336,7 +352,7 @@ row 2: [⟲] [⟳]        (逆时针旋转 / 顺时针旋转)
 - WASD 模式：左侧方向区、右侧旋转区
 - 方向键模式：左侧旋转区、右侧方向区
 - 按钮尺寸 76×64px（小屏 68×56px），行间距 8px，按键间距 12px
-- 图标统一使用非 emoji 的文本符号：↓↓、↓、←、→、H、⟲、⟳
+- 图标使用 `img/` 目录下的 PNG 素材
 
 ### DAS/ARR 延迟机制
 
@@ -351,6 +367,50 @@ row 2: [⟲] [⟳]        (逆时针旋转 / 顺时针旋转)
 - 触屏：`touchstart` 时立即推送一次 → 等 DAS_DELAY → 每 ARR_DELAY 重复推送；`touchend` 时停止
 - 仅移动类操作（左移/右移/软降）支持连续触发
 - 键盘忽略浏览器原生 `e.repeat`，完全自控
+
+### 音效系统 (`src/audio/Sound.ts`)
+
+使用 Web Audio API 的 OscillatorNode + GainNode 合成，零依赖。
+
+| 音效 | 声音描述 | 触发时机 |
+|------|---------|---------|
+| `move()` | 300Hz 方波，50ms | 左右移动 |
+| `rotate()` | 500Hz 方波，50ms | 旋转 |
+| `softDrop()` | 250Hz 方波，40ms | 软降 |
+| `hardDrop()` | 双振荡器（200Hz 正弦 + 400Hz 三角），180ms 低音 | 硬降/锁定 |
+| `hold()` | 双振荡器（500Hz + 750Hz 正弦和弦），120ms | Hold |
+| `lineClear(n)` | 按消行数区分，方波上行音列 | 消行 |
+| `levelUp()` | 三段上升音（400/600/800Hz），120ms×3 | 升级 |
+| `gameOver()` | 400→80Hz 锯齿波滑音，600ms | 游戏结束 |
+
+**消行音效按行数区分**:
+
+| 行数 | 音效 |
+|------|------|
+| 1 (Single) | 400→800Hz 滑音，单音 |
+| 2 (Double) | 二音上行 400→700Hz |
+| 3 (Triple) | 三音上行 350→500→800Hz |
+| 4 (Tetris) | 四音上行 300→400→600→900Hz |
+
+**静音**: 顶栏 ♪ 按钮，默认关闭。状态持久化到 localStorage (`tetris_muted`)。
+
+### 图标素材
+
+`img/` 目录存放 PNG 图标，用于顶栏按钮和触屏虚拟按键：
+
+| 文件 | 用途 |
+|------|------|
+| 左箭头3.png / 右箭头3.png | 左右移动 |
+| 下箭头3.png | 软降 |
+| 硬降.png | 硬降 |
+| H.png | Hold |
+| 向左旋转.png / 向右旋转.png | 逆/顺时针旋转 |
+| 声音.png / 静音.png | 静音切换 |
+| 暂停.png | 暂停 |
+| 设置.png | 设置 |
+| 重做.png | 重新开始 |
+
+顶栏按钮背景使用固定浅灰色 `#e2e8f0`（hover: `#cbd5e1`），确保深色主题下图标可辨识。
 
 ---
 
@@ -424,6 +484,7 @@ document.documentElement.setAttribute('data-touch', String(isTouch));
 | `tetris_theme` | 主题 | `'light'` |
 | `tetris_virtual_buttons` | 虚拟按键开关 | 触屏=开启, 非触屏=关闭 |
 | `tetris_auto_pause` | 失焦自动暂停 | 开启 |
+| `tetris_muted` | 静音 | 关闭 |
 
 ---
 
@@ -554,8 +615,7 @@ document.documentElement.setAttribute('data-touch', String(isTouch));
 - 全局禁用页面滚动（`overflow: hidden`），防止触屏误操作
 - Canvas 预览尺寸基于实际绘制大小（`cell × 0.55`）计算，避免多余留白
 - 字体统一使用系统字体栈，所有表单元素强制 `font-family: inherit`
-- 暂停图标用 CSS border 绘制，避免移动端 emoji 渲染
-- 虚拟按键图标统一使用非 emoji 文本符号
+- 按钮图标统一使用 `img/` 目录下的 PNG 素材
 
 ---
 

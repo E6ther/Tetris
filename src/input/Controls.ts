@@ -4,6 +4,7 @@ const MODE_KEY = 'tetris_control_mode';
 const THEME_KEY = 'tetris_theme';
 const VIRTUAL_BTNS_KEY = 'tetris_virtual_buttons';
 const AUTO_PAUSE_KEY = 'tetris_auto_pause';
+const MUTED_KEY = 'tetris_muted';
 
 const ALL_THEMES: Theme[] = ['light', 'dark', 'nord', 'forest', 'sunset'];
 
@@ -12,6 +13,7 @@ export class Controls {
   private theme: Theme;
   private virtualButtons: boolean;
   private autoPause: boolean;
+  private muted: boolean;
 
   constructor() {
     this.mode = this.loadMode();
@@ -20,6 +22,7 @@ export class Controls {
     const defaultVB = isTouch;
     this.virtualButtons = this.loadBool(VIRTUAL_BTNS_KEY, defaultVB);
     this.autoPause = this.loadBool(AUTO_PAUSE_KEY, true);
+    this.muted = this.loadBool(MUTED_KEY, false);
   }
 
   private loadMode(): ControlMode {
@@ -86,5 +89,14 @@ export class Controls {
   setAutoPause(enabled: boolean): void {
     this.autoPause = enabled;
     this.saveBool(AUTO_PAUSE_KEY, enabled);
+  }
+
+  getMuted(): boolean {
+    return this.muted;
+  }
+
+  setMuted(muted: boolean): void {
+    this.muted = muted;
+    this.saveBool(MUTED_KEY, muted);
   }
 }

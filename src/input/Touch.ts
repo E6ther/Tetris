@@ -5,25 +5,26 @@ interface TouchButton {
   id: string;
   label: string;
   action: InputAction;
+  icon?: string;
 }
 
 const DIR_ROW1: TouchButton[] = [
-  { id: 't-hard', label: '↓↓', action: 'hard_drop' },
+  { id: 't-hard', label: '', icon: 'img/硬降.png', action: 'hard_drop' },
 ];
 
 const DIR_ROW2: TouchButton[] = [
-  { id: 't-left', label: '←', action: 'move_left' },
-  { id: 't-right', label: '→', action: 'move_right' },
+  { id: 't-left', label: '', icon: 'img/左箭头3.png', action: 'move_left' },
+  { id: 't-right', label: '', icon: 'img/右箭头3.png', action: 'move_right' },
 ];
 
 const ROT_ROW1: TouchButton[] = [
-  { id: 't-soft', label: '↓', action: 'soft_drop' },
-  { id: 't-hold', label: 'H', action: 'hold' },
+  { id: 't-soft', label: '', icon: 'img/下箭头3.png', action: 'soft_drop' },
+  { id: 't-hold', label: '', icon: 'img/H.png', action: 'hold' },
 ];
 
 const ROT_ROW2: TouchButton[] = [
-  { id: 't-ccw', label: '⟲', action: 'rotate_ccw' },
-  { id: 't-cw', label: '⟳', action: 'rotate_cw' },
+  { id: 't-ccw', label: '', icon: 'img/向左旋转.png', action: 'rotate_ccw' },
+  { id: 't-cw', label: '', icon: 'img/向右旋转.png', action: 'rotate_cw' },
 ];
 
 export class TouchHandler {
@@ -78,6 +79,16 @@ export class TouchHandler {
     el.id = btn.id;
     el.textContent = btn.label;
     el.dataset.action = btn.action;
+
+    if (btn.icon) {
+      const img = document.createElement('img');
+      img.src = btn.icon;
+      img.alt = '';
+      img.draggable = false;
+      el.appendChild(img);
+    } else {
+      el.textContent = btn.label;
+    }
 
     let intervalId: number | null = null;
     let delayId: number | null = null;

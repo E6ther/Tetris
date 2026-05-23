@@ -5,6 +5,7 @@ import { TouchHandler } from './input/Touch.js';
 import { Renderer } from './render/Renderer.js';
 import { Responsive } from './render/Responsive.js';
 import { Menu } from './ui/Menu.js';
+import { Sound } from './audio/Sound.js';
 import { InputAction } from './core/types.js';
 
 class TetrisApp {
@@ -15,6 +16,7 @@ class TetrisApp {
   private responsive: Responsive;
   private renderer: Renderer;
   private menu: Menu;
+  private sound: Sound;
 
   private lastTime: number = 0;
   private running: boolean = false;
@@ -35,6 +37,9 @@ class TetrisApp {
     this.responsive = new Responsive();
     this.renderer = new Renderer(this.responsive);
     this.menu = new Menu(this.controls);
+    this.sound = new Sound();
+    this.sound.init();
+    this.sound.setMuted(this.controls.getMuted());
     this.renderer.setTheme(this.controls.getTheme());
     this.autoPauseEnabled = this.controls.getAutoPause();
     this.applyVirtualButtons();
@@ -116,6 +121,15 @@ class TetrisApp {
       this.autoPauseEnabled = enabled;
     });
 
+    document.getElementById('mute-btn')?.addEventListener('click', () => {
+      const muted = !this.controls.getMuted();
+      this.controls.setMuted(muted);
+      this.sound.setMuted(muted);
+      this.updateMuteButton();
+    });
+
+    this.updateMuteButton();
+
     document.getElementById('pause-btn')?.addEventListener('click', () => {
       this.handleGameAction('pause');
     });
@@ -127,22 +141,26 @@ class TetrisApp {
 
   private setupGameEvents(): void {
     this.game.on('game_over', () => {
+      this.sound.gameOver();
       const state = this.game.getState();
       this.renderer.showGameOver(state.score, state.level, state.lines);
       this.game.clearSave();
     });
 
     this.game.on('line_clear', () => {
+      this.sound.lineClear(this.game.getLastClearedLines());
       const state = this.game.getState();
       this.renderer.updateScore(state.score, state.level, state.lines);
     });
 
     this.game.on('level_up', () => {
+      this.sound.levelUp();
       const state = this.game.getState();
       this.renderer.updateScore(state.score, state.level, state.lines);
     });
 
     this.game.on('lock', () => {
+      this.sound.hardDrop();
       const state = this.game.getState();
       this.renderer.updateScore(state.score, state.level, state.lines);
     });
@@ -170,6 +188,13 @@ class TetrisApp {
     const ctrl = document.getElementById('controls-container');
     if (ctrl) {
       ctrl.style.display = this.controls.getVirtualButtons() ? '' : 'none';
+    }
+  }
+
+  private updateMuteButton(): void {
+    const img = document.querySelector('#mute-btn img') as HTMLImageElement;
+    if (img) {
+      img.src = this.controls.getMuted() ? 'img/静音.png' : 'img/声音.png';
     }
   }
 
@@ -201,6 +226,16 @@ class TetrisApp {
       this.renderer.hidePause();
       this.startGame();
       return;
+    }
+
+    if (action === 'move_left' || action === 'move_right') {
+      this.sound.move();
+    } else if (action === 'rotate_cw' || action === 'rotate_ccw') {
+      this.sound.rotate();
+    } else if (action === 'soft_drop') {
+      this.sound.softDrop();
+    } else if (action === 'hold') {
+      this.sound.hold();
     }
 
     const prevPhase = this.game.getState().phase;
