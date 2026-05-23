@@ -77,6 +77,16 @@ export const THEMES: Record<string, Record<string, string>> = {
     textSecondary: '#b89a8a',
     pageBg: '#1a1a2e',
   },
+  green: {
+    boardBg: '#c8e6c9',
+    cellEmpty: '#e8f5e9',
+    gridLine: '#a5d6a7',
+    panelBg: '#e8f5e9',
+    panelBorder: '#81c784',
+    textPrimary: '#2e7d32',
+    textSecondary: '#66bb6a',
+    pageBg: '#e8f5e9',
+  },
 };
 
 export const THEME_PIECE_COLORS: Record<string, Record<PieceType, string>> = {
@@ -94,6 +104,9 @@ export const THEME_PIECE_COLORS: Record<string, Record<PieceType, string>> = {
   },
   sunset: {
     I: '#67e8f9', O: '#fde047', T: '#e879f9', S: '#a3e635', Z: '#fb923c', J: '#c084fc', L: '#f87171',
+  },
+  green: {
+    I: '#80cbc4', O: '#ffd54f', T: '#b39ddb', S: '#a5d6a7', Z: '#ef9a9a', J: '#90caf9', L: '#ffcc80',
   },
 };
 

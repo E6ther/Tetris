@@ -31,6 +31,7 @@ tetris/
 │   ├── 暂停.png
 │   ├── 设置.png
 │   └── 重做.png
+│   ├── 俄罗斯方块T.png     # 网站 favicon
 └── src/
     ├── main.ts             # 游戏初始化 + 主循环
     ├── core/
@@ -162,7 +163,7 @@ MENU → PLAYING ⇄ PAUSED → GAME_OVER → MENU
 
 ### 9. 多主题系统 (`constants.ts` + `style.css`)
 
-**内置 5 套主题**（`THEMES` + `THEME_PIECE_COLORS` 常量）：
+**内置 6 套主题**（`THEMES` + `THEME_PIECE_COLORS` 常量）：
 
 | 主题 | 标识 | 棋盘底 | 网格线 | 面板 |
 |------|------|--------|--------|------|
@@ -171,18 +172,19 @@ MENU → PLAYING ⇄ PAUSED → GAME_OVER → MENU
 | 北欧 | nord | #434c5e | #5e687c | #3b4252 |
 | 森林 | forest | #1a3a1a | #4a7a4a | #224422 |
 | 日落 | sunset | #221630 | #5a3a5e | #2a1a2e |
+| **护眼** | **green** | **#c8e6c9** | **#a5d6a7** | **#e8f5e9** |
 
 **各主题方块配色**:
 
-| 方块 | 浅色 | 深色 | 北欧 | 森林 | 日落 |
-|------|------|------|------|------|------|
-| I | #5eead4 | #22d3ee | #88c0d0 | #6ee7b7 | #67e8f9 |
-| O | #fde68a | #facc15 | #ebcb8b | #fcd34d | #fde047 |
-| T | #c4b5fd | #a78bfa | #b48ead | #c084fc | #e879f9 |
-| S | #86efac | #4ade80 | #a3be8c | #6ee7b7 | #a3e635 |
-| Z | #fca5a5 | #fb7185 | #bf616a | #f87171 | #fb923c |
-| J | #a5b4fc | #818cf8 | #81a1c1 | #93c5fd | #c084fc |
-| L | #fdba74 | #fb923c | #d08770 | #fb923c | #f87171 |
+| 方块 | 浅色 | 深色 | 北欧 | 森林 | 日落 | 护眼 |
+|------|------|------|------|------|------|------|
+| I | #5eead4 | #22d3ee | #88c0d0 | #6ee7b7 | #67e8f9 | #80cbc4 |
+| O | #fde68a | #facc15 | #ebcb8b | #fcd34d | #fde047 | #ffd54f |
+| T | #c4b5fd | #a78bfa | #b48ead | #c084fc | #e879f9 | #b39ddb |
+| S | #86efac | #4ade80 | #a3be8c | #6ee7b7 | #a3e635 | #a5d6a7 |
+| Z | #fca5a5 | #fb7185 | #bf616a | #f87171 | #fb923c | #ef9a9a |
+| J | #a5b4fc | #818cf8 | #81a1c1 | #93c5fd | #c084fc | #90caf9 |
+| L | #fdba74 | #fb923c | #d08770 | #fb923c | #f87171 | #ffcc80 |
 
 **CSS 变量驱动**：页面使用 `var(--page-bg)` 等 CSS 变量，`[data-theme]` 属性切换
 
@@ -351,7 +353,7 @@ row 2: [⟲] [⟳]        (逆时针旋转 / 顺时针旋转)
 
 - WASD 模式：左侧方向区、右侧旋转区
 - 方向键模式：左侧旋转区、右侧方向区
-- 按钮尺寸 76×64px（小屏 68×56px），行间距 8px，按键间距 12px
+- 按钮尺寸 76×64px（小屏 68×56px），行间距 16px，按键间距 12px
 - 图标使用 `img/` 目录下的 PNG 素材
 
 ### DAS/ARR 延迟机制

@@ -1,7 +1,7 @@
 export type PieceType = 'I' | 'O' | 'T' | 'S' | 'Z' | 'J' | 'L';
 export type RotationState = 0 | 1 | 2 | 3;
 export type ControlMode = 'arrows' | 'wasd';
-export type Theme = 'light' | 'dark' | 'nord' | 'forest' | 'sunset';
+export type Theme = 'light' | 'dark' | 'nord' | 'forest' | 'sunset' | 'green';
 export type GamePhase = 'menu' | 'playing' | 'paused' | 'gameover';
 
 export interface Position {

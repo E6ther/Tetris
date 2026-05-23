@@ -63,6 +63,17 @@ button, input, select, textarea {
   --topbar-bg: #2a1a2e;
 }
 
+[data-theme="green"] {
+  --page-bg: #e8f5e9;
+  --text-color: #2e7d32;
+  --text-secondary: #66bb6a;
+  --panel-bg: #e8f5e9;
+  --panel-border: #81c784;
+  --board-bg: #c8e6c9;
+  --board-border: #81c784;
+  --topbar-bg: #e8f5e9;
+}
+
 html, body {
   width: 100%;
   height: 100%;
@@ -318,7 +329,7 @@ html, body {
 .touch-area {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 }
 
 .touch-row {
