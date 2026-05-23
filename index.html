@@ -66,13 +66,13 @@
       <div class="menu-buttons">
         <button class="menu-btn" data-mode="arrows">
           <span class="btn-icon">←↓→↑</span>
-          <span class="btn-text">方向键模式</span>
-          <span class="btn-desc">方向键移动<br>A/D旋转 · S Hold</span>
+          <span class="btn-text">方向键</span>
+          <span class="btn-desc">移动: ←→  硬降: ↑  软降: ↓<br>旋转: AD  Hold: S<br>虚拟按键: 右方向左旋转</span>
         </button>
         <button class="menu-btn" data-mode="wasd">
           <span class="btn-icon">WASD</span>
-          <span class="btn-text">WASD 模式</span>
-          <span class="btn-desc">WASD移动<br>←→旋转 · ↓ Hold</span>
+          <span class="btn-text">WASD</span>
+          <span class="btn-desc">移动: AD  硬降: W  软降: S<br>旋转: ←→  Hold: ↓<br>虚拟按键: 左方向右旋转</span>
         </button>
       </div>
     </div>
@@ -83,8 +83,7 @@
       <div class="setting-row">
         <span class="setting-label">控制模式</span>
         <div class="setting-options">
-          <button class="setting-btn" data-mode="arrows">方向键</button>
-          <button class="setting-btn" data-mode="wasd">WASD</button>
+          <button class="setting-btn" id="mode-select-btn">方向键</button>
         </div>
       </div>
       <div class="setting-row">

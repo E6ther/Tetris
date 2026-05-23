@@ -151,17 +151,22 @@ html, body {
   min-height: 0;
 }
 
-/* ---- Portrait (2 columns: board | hold + side-panel, same height) ---- */
+/* ---- Portrait (2 columns: board | right column, next above hold) ---- */
 @media (orientation: portrait) {
   #game-area {
     display: grid;
     grid-template-columns: auto 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
+      "board next"
       "board hold"
-      "board side";
+      "board info";
     gap: 10px;
     justify-items: center;
+  }
+
+  #side-panel {
+    display: contents;
   }
 
   #board-container {
@@ -173,20 +178,15 @@ html, body {
     justify-self: stretch;
   }
 
-  #side-panel {
-    grid-area: side;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  #next-container {
+    grid-area: next;
     justify-self: stretch;
   }
 
-  #next-container {
-    flex-shrink: 0;
-  }
-
   #info-container {
-    margin-top: auto;
+    grid-area: info;
+    justify-self: stretch;
+    align-self: end;
   }
 }
 

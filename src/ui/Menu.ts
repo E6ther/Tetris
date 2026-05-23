@@ -13,6 +13,7 @@ export class Menu {
   private onVirtualBtnsToggle?: (enabled: boolean) => void;
   private onAutoPauseToggle?: (enabled: boolean) => void;
   private tspinActive: boolean = false;
+  private fromSettings: boolean = false;
 
   constructor(controls: Controls) {
     this.controls = controls;
@@ -26,7 +27,13 @@ export class Menu {
         const mode = (btn as HTMLElement).dataset.mode as ControlMode;
         this.controls.save(mode);
         document.getElementById('menu-overlay')?.classList.add('hidden');
-        this.onStart?.(mode);
+        if (this.fromSettings) {
+          this.fromSettings = false;
+          this.onModeChange?.(mode);
+          this.showSettings();
+        } else {
+          this.onStart?.(mode);
+        }
       });
     });
 
@@ -81,15 +88,10 @@ export class Menu {
       });
     });
 
-    const modeBtns = document.querySelectorAll('.setting-btn[data-mode]');
-    modeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const mode = (btn as HTMLElement).dataset.mode as ControlMode;
-        this.controls.save(mode);
-        this.onModeChange?.(mode);
-        modeBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
+    document.getElementById('mode-select-btn')?.addEventListener('click', () => {
+      this.fromSettings = true;
+      document.getElementById('settings-overlay')?.classList.add('hidden');
+      document.getElementById('menu-overlay')?.classList.remove('hidden');
     });
   }
 
@@ -109,10 +111,7 @@ export class Menu {
 
   showSettings(): void {
     this.onSettingsOpen?.();
-    const mode = this.controls.getMode();
-    document.querySelectorAll('.setting-btn[data-mode]').forEach(btn => {
-      btn.classList.toggle('active', (btn as HTMLElement).dataset.mode === mode);
-    });
+    this.updateModeSelectButton();
     this.updateTspinButton();
     this.updateVirtualBtnsButton();
     this.updateAutoPauseButton();
@@ -121,6 +120,18 @@ export class Menu {
       btn.classList.toggle('active', (btn as HTMLElement).dataset.theme === theme);
     });
     document.getElementById('settings-overlay')?.classList.remove('hidden');
+  }
+
+  private updateModeSelectButton(): void {
+    const btn = document.getElementById('mode-select-btn');
+    if (!btn) return;
+    if (this.controls.getMode() === 'arrows') {
+      btn.textContent = '方向键';
+      btn.title = '移动: ←→  硬降: ↑  软降: ↓  旋转: AD  Hold: S  虚拟按键: 右方向左旋转';
+    } else {
+      btn.textContent = 'WASD';
+      btn.title = '移动: AD  硬降: W  软降: S  旋转: ←→  Hold: ↓  虚拟按键: 左方向右旋转';
+    }
   }
 
   private updateTspinButton(): void {
